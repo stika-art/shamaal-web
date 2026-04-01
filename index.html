@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Shamaal — Умный Транспорт Вашего Города</title>
+    <meta name="description" content="Shamaal — мобильное приложение для биометрической оплаты, отслеживания транспорта в реальном времени и управления городским автопарком.">
+    <meta name="theme-color" content="#07070f">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Фоновые элементы -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Краевое свечение -->
+    <div class="edge-glow left"></div>
+    <div class="edge-glow right"></div>
+
+    <!-- ===== Navigation ===== -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <div class="nav-logo">
+                <span class="logo-icon"><i data-lucide="hexagon"></i></span>
+                <span class="logo-text">SHAMAAL</span>
+            </div>
+            <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="ru">RU</button>
+                <button class="lang-btn" data-lang="kg">KG</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- ===== Hero ===== -->
+        <section class="hero" id="home">
+            <div class="hero-badge reveal">
+                <span class="badge-dot"></span>
+                Будет ли доступно жителям — зависит от вас
+            </div>
+            <h1 class="hero-title reveal" data-i18n="hero-title">
+                Новый опыт <span class="grad-text">городских</span> поездок
+            </h1>
+            <p class="hero-sub reveal">
+                Система биометрической оплаты и умный контроль для современных городов.
+            </p>
+            <div class="hero-btns reveal">
+                <a href="#features" class="btn btn-primary" id="heroExploreBtn">
+                    <span>Начать сейчас</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </a>
+            </div>
+
+            <div class="hero-platforms reveal-up">
+                <div class="platform-card">
+                    <div class="p-glow passenger"></div>
+                    <i data-lucide="smartphone" class="p-icon-svg"></i>
+                    <div class="p-info">
+                        <div class="p-title" data-i18n="hero-p-title">Пассажир</div>
+                        <div class="p-subtitle" data-i18n="hero-p-sub">Android & iOS</div>
+                    </div>
+                </div>
+                <div class="platform-card">
+                    <div class="p-glow driver"></div>
+                    <i data-lucide="bus-front" class="p-icon-svg"></i>
+                    <div class="p-info">
+                        <div class="p-title" data-i18n="hero-d-title">Водитель</div>
+                        <div class="p-subtitle" data-i18n="hero-d-sub">Android</div>
+                    </div>
+                </div>
+                <div class="platform-card">
+                    <div class="p-glow admin"></div>
+                    <i data-lucide="monitor" class="p-icon-svg"></i>
+                    <div class="p-info">
+                        <div class="p-title" data-i18n="hero-a-title">Админ</div>
+                        <div class="p-subtitle" data-i18n="hero-a-sub">Android & Windows</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Плавающие пункты рядом с телефоном -->
+
+        </section>
+
+
+        <!-- ===== Возможности приложения ===== -->
+        <section class="app-features" id="app-features">
+            <div class="section-tag reveal" data-i18n="tag-app">Приложение</div>
+            <h2 class="section-title reveal" data-i18n="app-title">Всё что нужно — <span class="grad-text">в одном месте</span></h2>
+            <p class="section-sub reveal" data-i18n="app-sub">Используйте вкладки ниже для переключения между разделами экосистемы</p>
+
+            <!-- Визуальный селектор-карусель (Карточки) -->
+            <div class="card-carousel reveal">
+                <div class="role-card active" data-role="passenger" style="background-image: url('screens/p.png')">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <h3>Пассажир</h3>
+                        <p>Для жителей города</p>
+                    </div>
+                </div>
+                <div class="role-card" data-role="driver" style="background-image: url('screens/d.jpg')">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <h3>Водитель</h3>
+                        <p>Управление рейсом</p>
+                    </div>
+                </div>
+                <div class="role-card" data-role="admin" style="background-image: url('screens/a.png')">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <h3>Админ</h3>
+                        <p>Контроль системы</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Контент: Пассажиры -->
+            <div class="role-container active" id="passengerContent">
+
+            <!-- Группа: Оплата -->
+            <div class="app-group reveal">
+                <div class="app-group-header">
+                    <span class="app-group-icon"><i data-lucide="credit-card"></i></span>
+                    <span class="app-group-title" data-i18n="group-pay">Оплата и кошелёк</span>
+                </div>
+                <div class="app-features-grid">
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-gold"><i data-lucide="user-check"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-facepay-t">Face Pay</div>
+                            <div class="af-sub" data-i18n="feat-facepay-s">Оплата лицом без карт и наличных</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-cyan"><i data-lucide="bus-front"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-side-t">По номеру борта</div>
+                            <div class="af-sub" data-i18n="feat-side-s">Оплата через номер автобуса</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-purple"><i data-lucide="landmark"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-banks-t">Все банки КР</div>
+                            <div class="af-sub" data-i18n="feat-banks-s">Пополнение с любого банка страны</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-blue"><i data-lucide="arrow-left-right"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-transfers-t">Переводы</div>
+                            <div class="af-sub" data-i18n="feat-transfers-s">Между своими картами и на ShamCard</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Группа: Тарифы и проездные -->
+            <div class="app-group reveal">
+                <div class="app-group-header">
+                    <span class="app-group-icon"><i data-lucide="ticket"></i></span>
+                    <span class="app-group-title" data-i18n="group-tariffs">Тарифы и проездные</span>
+                </div>
+                <div class="app-features-grid">
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-rainbow"><i data-lucide="zap"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-admin-t">Цены из админки</div>
+                            <div class="af-sub" data-i18n="feat-admin-s">Цены меняются адресно — каждый тип карты получает только свои тарифы</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-pink"><i data-lucide="calendar"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-flexible-t">Гибкий тариф</div>
+                            <div class="af-sub" data-i18n="feat-flexible-s">Купите проездной на любое количество дней</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-cyan"><i data-lucide="filter"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-filter-t">Фильтрация цен</div>
+                            <div class="af-sub" data-i18n="feat-filter-s">Тарифы автоматически по типу вашей карты</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-blue"><i data-lucide="graduation-cap"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-social-t">Льготные тарифы</div>
+                            <div class="af-sub" data-i18n="feat-social-s">Студенческие, пенсионерские, социальные</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-purple"><i data-lucide="bar-chart-3"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-history-t">История поездок</div>
+                            <div class="af-sub" data-i18n="feat-history-s">Все транзакции и расходы в одном месте</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-orange"><i data-lucide="credit-card"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-classic-t">Карта Классик</div>
+                            <div class="af-sub" data-i18n="feat-classic-s">Стандартный тариф для взрослых пассажиров</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-green"><i data-lucide="backpack"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-school-t">Карта Школьная</div>
+                            <div class="af-sub" data-i18n="feat-school-s">Льготный тариф для учеников по ИНН</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-cyan"><i data-lucide="tag"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-indiv-t">Индивидуальные цены</div>
+                            <div class="af-sub" data-i18n="feat-indiv-s">Каждая карта видит только свои тарифы</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-gold"><i data-lucide="ticket"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-p-passes-t">Проездные по карте</div>
+                            <div class="af-sub" data-i18n="feat-p-passes-s">Доступные проездные фильтруются по типу карты</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-blue"><i data-lucide="search"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-p-filter-t">Умная фильтрация</div>
+                            <div class="af-sub" data-i18n="feat-p-filter-s">Приложение автоматически скрывает чужие тарифы</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Группа: Карты -->
+            <div class="app-group reveal">
+                <div class="app-group-header">
+                    <span class="app-group-icon"><i data-lucide="id-card"></i></span>
+                    <span class="app-group-title" data-i18n="group-cards-m">Управление картами</span>
+                </div>
+                <div class="app-features-grid">
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-cyan"><i data-lucide="home"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-no-office-t">Без визита в офис</div>
+                            <div class="af-sub" data-i18n="feat-no-office-s">Создание карт онлайн из приложения</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-purple"><i data-lucide="fingerprint"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-by-inn-t">По ИНН</div>
+                            <div class="af-sub" data-i18n="feat-by-inn-s">Автооткрытие школьной или взрослой карты</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-gold"><i data-lucide="user-check"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-face-confirm-t">Face ID подтверждение</div>
+                            <div class="af-sub" data-i18n="feat-face-confirm-s">Активация карт администратора через биометрию</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-blue"><i data-lucide="tag"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-soc-cards-t">Соц / Студ / Пенс</div>
+                            <div class="af-sub" data-i18n="feat-soc-cards-s">Специальные карты с отдельными ценами</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Группа: Транспорт -->
+            <div class="app-group reveal">
+                <div class="app-group-header">
+                    <span class="app-group-icon"><i data-lucide="bus"></i></span>
+                    <span class="app-group-title" data-i18n="group-transport">Транспорт и маршруты</span>
+                </div>
+                <div class="app-features-grid">
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-cyan"><i data-lucide="map-pinned"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-live-map-t">Живая карта</div>
+                            <div class="af-sub" data-i18n="feat-live-map-s">Автобусы в реальном времени на карте</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-gold"><i data-lucide="clock"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-schedule-t">График работы</div>
+                            <div class="af-sub" data-i18n="feat-schedule-s">Расписание всех маршрутов города</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-purple"><i data-lucide="map-pin"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-stops-t">Остановки на карте</div>
+                            <div class="af-sub" data-i18n="feat-stops-s">Все остановки отображены на карте</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-rose"><i data-lucide="building-2"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-objects-t">Городские объекты</div>
+                            <div class="af-sub" data-i18n="feat-objects-s">Школы, больницы, рынки и др. на карте</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-orange"><i data-lucide="package-search"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-lost-found-t">Бюро находок</div>
+                            <div class="af-sub" data-i18n="feat-lost-found-s">Поиск потерянных вещей в транспорте</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-blue"><i data-lucide="megaphone"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-complaints-t">Жалобы</div>
+                            <div class="af-sub" data-i18n="feat-complaints-s">Быстрая обратная связь о качестве сервиса</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Группа: Интерфейс -->
+            <div class="app-group reveal">
+                <div class="app-group-header">
+                    <span class="app-group-icon"><i data-lucide="sparkles"></i></span>
+                    <span class="app-group-title" data-i18n="group-custom">Персонализация</span>
+                </div>
+                <div class="app-features-grid">
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-blue"><i data-lucide="languages"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-langs-t">3 языка</div>
+                            <div class="af-sub" data-i18n="feat-langs-s">Кыргызча · Русский · English</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-rainbow"><i data-lucide="palette"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-themes-t">11 тем оформления</div>
+                            <div class="af-sub" data-i18n="feat-themes-s">Настройте внешний вид под себя</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-purple"><i data-lucide="lock"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-face-t">Вход по Face ID</div>
+                            <div class="af-sub" data-i18n="feat-face-s">Безопасный вход в аккаунт биометрией</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-green"><i data-lucide="shield-check"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-one-t">1 лицо = 1 карта</div>
+                            <div class="af-sub" data-i18n="feat-one-s">Умная защита: одно лицо — одна карта</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-rose"><i data-lucide="sparkles"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-design-t">Яркий дизайн</div>
+                            <div class="af-sub" data-i18n="feat-design-s">Современный интерфейс с плавной анимацией</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-cyan"><i data-lucide="smartphone"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-session-t">Защита сессии</div>
+                            <div class="af-sub" data-i18n="feat-session-s">Автовыход при входе с другого устройства для вашей безопасности</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                <div class="role-preview-carousel reveal">
+                    <div class="preview-scroll">
+                        <img src="screens/p.png" alt="Passenger App 1" class="preview-img">
+                        <img src="screens/p2.png" alt="Passenger App 2" class="preview-img">
+                        <img src="screens/p3.png" alt="Passenger App 3" class="preview-img">
+                        <img src="screens/p4.png" alt="Passenger App 4" class="preview-img">
+                    </div>
+                    <div class="preview-hint" data-i18n="hint-passenger">📱 Пассажирское приложение: <b>Android & iOS</b></div>
+                </div>
+            </div> <!-- role-container passenger end -->
+
+            <!-- Контент: Водители -->
+            <div class="role-container" id="driverContent">
+                <div class="app-group">
+                    <div class="app-group-header">
+                        <span class="app-group-icon"><i data-lucide="bus"></i></span>
+                        <span class="app-group-title" data-i18n="group-driver-app">Приложение водителя</span>
+                    </div>
+                    <div class="app-features-grid">
+                        <div class="app-feat-item">
+                            <div class="icon-wrap icon-blue"><i data-lucide="hash"></i></div>
+                            <div>
+                                <div class="af-title" data-i18n="feat-d-pin-t">Вход по ПИН-коду</div>
+                                <div class="af-sub" data-i18n="feat-d-pin-s">Быстрый доступ к смене через код</div>
+                            </div>
+                        </div>
+                        <div class="app-feat-item">
+                            <div class="icon-wrap icon-gold"><i data-lucide="user-check"></i></div>
+                            <div>
+                                <div class="af-title" data-i18n="feat-d-facepay-t">Прием Face Pay</div>
+                                <div class="af-sub" data-i18n="feat-d-facepay-s">Автоматический прием оплаты по лицу</div>
+                            </div>
+                        </div>
+                        <div class="app-feat-item">
+                            <div class="icon-wrap icon-purple"><i data-lucide="fingerprint"></i></div>
+                            <div>
+                                <div class="af-title" data-i18n="feat-d-bio-t">Биометрическая верификация</div>
+                                <div class="af-sub" data-i18n="feat-d-bio-s">Проверка подлинности карт онлайн</div>
+                            </div>
+                        </div>
+                        <div class="app-feat-item">
+                            <div class="icon-wrap icon-cyan"><i data-lucide="bus-front"></i></div>
+                            <div>
+                                <div class="af-title" data-i18n="feat-d-side-t">Оплата по борту</div>
+                                <div class="af-sub" data-i18n="feat-d-side-s">Контроль оплат по коду автобуса</div>
+                            </div>
+                        </div>
+                        <div class="app-feat-item">
+                            <div class="icon-wrap icon-rainbow"><i data-lucide="palette"></i></div>
+                            <div>
+                                <div class="af-title" data-i18n="feat-d-types-t">Индикация типов карт</div>
+                                <div class="af-sub" data-i18n="feat-d-types-s">Звуки и цвета для разных категорий</div>
+                            </div>
+                        </div>
+                        <div class="app-feat-item">
+                            <div class="icon-wrap icon-orange"><i data-lucide="timer"></i></div>
+                            <div>
+                                <div class="af-title" data-i18n="feat-d-shift-t">Контроль смен</div>
+                                <div class="af-sub" data-i18n="feat-d-shift-s">Начало и конец смены в приложении</div>
+                            </div>
+                        </div>
+                        <div class="app-feat-item">
+                            <div class="icon-wrap icon-green"><i data-lucide="clipboard-list"></i></div>
+                            <div>
+                                <div class="af-title" data-i18n="feat-d-log-t">Журнал поездок</div>
+                                <div class="af-sub" data-i18n="feat-d-log-s">Все рейсы цифровой записью</div>
+                            </div>
+                        </div>
+                        <div class="app-feat-item">
+                            <div class="icon-wrap icon-rose"><i data-lucide="bar-chart-big"></i></div>
+                            <div>
+                                <div class="af-title" data-i18n="feat-d-stat-t">Статистика смены</div>
+                                <div class="af-sub" data-i18n="stat-d-stat-s">Кол-во пассажиров и выручка</div>
+                            </div>
+                        </div>
+                        <div class="app-feat-item">
+                            <div class="icon-wrap icon-amber"><i data-lucide="camera"></i></div>
+                            <div>
+                                <div class="af-title" data-i18n="feat-d-who-t">Кто оплатил?</div>
+                                <div class="af-sub" data-i18n="feat-d-who-s">Фото, имя и тип карты пассажира</div>
+                            </div>
+                        </div>
+                        <div class="app-feat-item">
+                            <div class="icon-wrap icon-sky"><i data-lucide="signal"></i></div>
+                            <div>
+                                <div class="af-title" data-i18n="feat-d-gps-t">Передача GPS</div>
+                                <div class="af-sub" data-i18n="feat-d-gps-s">Трансляция расположения на карту</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="role-preview-carousel reveal">
+                    <div class="preview-scroll">
+                        <img src="screens/d.jpg" alt="Driver 1" class="preview-img">
+                        <img src="screens/d1.jpg" alt="Driver 2" class="preview-img">
+                        <img src="screens/d2.jpg" alt="Driver 3" class="preview-img">
+                        <img src="screens/d3.jpg" alt="Driver 4" class="preview-img">
+                        <img src="screens/d4.jpg" alt="Driver 5" class="preview-img">
+                        <img src="screens/d5.jpg" alt="Driver 6" class="preview-img">
+                    </div>
+                    <div class="preview-hint" data-i18n="hint-driver">🚐 Водительское приложение: <b>Android</b></div>
+                </div>
+            </div> <!-- role-container driver end -->
+
+            <!-- Контент: Администрация -->
+            <div class="role-container" id="adminContent">
+                <div class="app-group">
+                    <div class="app-group-header">
+                        <span class="app-group-icon"><i data-lucide="bar-chart-3"></i></span>
+                        <span class="app-group-title" data-i18n="group-admin-panel">Панель администратора</span>
+                    </div>
+                    <div class="app-features-grid">
+                        <div class="app-feat-item">
+                            <div class="icon-wrap icon-cyan"><i data-lucide="satellite"></i></div>
+                            <div>
+                                <div class="af-title" data-i18n="feat-a-monitor-t">Live-мониторинг</div>
+                                <div class="af-sub" data-i18n="feat-a-monitor-s">Живая карта всего автопарка города в реал-тайме</div>
+                            </div>
+                        </div>
+                        <div class="app-feat-item">
+                            <div class="icon-wrap icon-gold"><i data-lucide="map-pinned"></i></div>
+                            <div>
+                                <div class="af-title" data-i18n="feat-a-routes-t">Управление маршрутами</div>
+                                <div class="af-sub" data-i18n="feat-a-routes-s">Полное создание, правка и удаление маршрутов</div>
+                            </div>
+                        </div>
+                        <div class="app-feat-item">
+                            <div class="icon-wrap icon-purple"><i data-lucide="sliders"></i></div>
+                            <div>
+                                <div class="af-title" data-i18n="feat-a-tariffs-t">Конструктор тарифов</div>
+                                <div class="af-sub" data-i18n="feat-a-tariffs-s">Полный контроль цен для каждой карты</div>
+                            </div>
+                        </div>
+                        <div class="app-feat-item">
+                            <div class="icon-wrap icon-rose"><i data-lucide="hourglass"></i></div>
+                            <div>
+                                <div class="af-title" data-i18n="feat-a-flex-t">Гибкий тариф</div>
+                                <div class="af-sub" data-i18n="feat-a-flex-s">Свои цены для каждой карты: Соц, Студ, Пенс</div>
+                            </div>
+                        </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-blue"><i data-lucide="users"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-admin-face-t">Центр Face Pay</div>
+                            <div class="af-sub" data-i18n="feat-admin-face-s">Контроль базы и истории оплат лицом</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-green"><i data-lucide="file-text"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-admin-log-t">Журнал посещаемости</div>
+                            <div class="af-sub" data-i18n="feat-admin-log-s">Цифровой учет смен и выходов водителей</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-orange"><i data-lucide="credit-card"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-admin-vcard-t">Виртуальные карты</div>
+                            <div class="af-sub" data-i18n="feat-admin-vcard-s">Выпуск Соц, Студ и Пенс карт по ИНН</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-amber"><i data-lucide="box"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-admin-lost-t">Бюро находок</div>
+                            <div class="af-sub" data-i18n="feat-admin-lost-s">База найденных вещей в транспорте</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-sky"><i data-lucide="trending-up"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-admin-stats-t">Аналитика 360°</div>
+                            <div class="af-sub" data-i18n="feat-admin-stats-s">Полная прозрачность финансов города</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-gold"><i data-lucide="megaphone"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-admin-feed-t">Обратная связь</div>
+                            <div class="af-sub" data-i18n="feat-admin-feed-s">Модерация жалоб и предложений жителей</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-purple"><i data-lucide="user-x"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-admin-acc-t">Контроль аккаунтов</div>
+                            <div class="af-sub" data-i18n="feat-admin-acc-s">Блокировка нарушителей или по запросу</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-green"><i data-lucide="bus"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-admin-res-t">База ресурсов</div>
+                            <div class="af-sub" data-i18n="feat-admin-res-s">Профили всех водителей и автобусов</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-rose"><i data-lucide="line-chart"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-admin-drep-t">Отчеты по водителям</div>
+                            <div class="af-sub" data-i18n="feat-admin-drep-s">Статистика выработки и выручки водителя</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-purple"><i data-lucide="files"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-admin-allrep-t">Общий отчет</div>
+                            <div class="af-sub" data-i18n="feat-admin-allrep-s">Сводная аналитика по всему городу</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-rainbow"><i data-lucide="wrench"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-admin-supp-t">Поддержка Face ID</div>
+                            <div class="af-sub" data-i18n="feat-admin-supp-s">Сброс биометрии при проблемах оплат</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-gold"><i data-lucide="ticket"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-admin-pass-t">Контроль проездных</div>
+                            <div class="af-sub" data-i18n="feat-admin-pass-s">Управление абонементами по каждой карте</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-blue"><i data-lucide="calendar-days"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-admin-week-t">График на неделю</div>
+                            <div class="af-sub" data-i18n="feat-admin-week-s">Создание расписания выходов водителей</div>
+                        </div>
+                    </div>
+                    <div class="app-feat-item">
+                        <div class="icon-wrap icon-purple"><i data-lucide="layout-dashboard"></i></div>
+                        <div>
+                            <div class="af-title" data-i18n="feat-admin-main-t">Главный Дашборд</div>
+                            <div class="af-sub" data-i18n="feat-admin-main-s">Статистика, запросы и отчеты на одном экране</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="role-preview-carousel reveal">
+                    <div class="preview-scroll">
+                        <img src="screens/a.png" alt="Admin 1" class="preview-img">
+                        <img src="screens/a1.png" alt="Admin 2" class="preview-img">
+                        <img src="screens/a2.png" alt="Admin 3" class="preview-img">
+                        <img src="screens/a3.png" alt="Admin 4" class="preview-img">
+                        <img src="screens/a4.png" alt="Admin 5" class="preview-img">
+                    </div>
+                    <div class="preview-hint" data-i18n="hint-admin">🖥️ Админка: <b>Android & Windows</b></div>
+                </div>
+            </div> <!-- role-container admin end -->
+        </section>
+
+        <!-- ===== Как работает ===== -->
+        <section class="how-works" id="how">
+            <div class="section-tag reveal" data-i18n="tag-how">Механизм</div>
+            <h2 class="section-title reveal" data-i18n="how-title">Как работает <span class="grad-text">Shamaal</span>?</h2>
+
+            <div class="steps-list">
+                <div class="step-item reveal-left" id="step1">
+                    <div class="step-num">01</div>
+                    <div class="step-body">
+                        <i data-lucide="satellite" class="step-icon-svg"></i>
+                        <h4 data-i18n="step-1-t">Сбор данных</h4>
+                        <p data-i18n="step-1-s">GPS-трекеры и биометрические сенсоры фиксируют каждую поездку в реальном времени.</p>
+                    </div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-item reveal-right" id="step2">
+                    <div class="step-num">02</div>
+                    <div class="step-body">
+                        <i data-lucide="cloud" class="step-icon-svg"></i>
+                        <h4 data-i18n="step-2-t">Облачная обработка</h4>
+                        <p data-i18n="step-2-s">Центральный сервер анализирует потоки данных и оптимизирует маршруты автоматически.</p>
+                    </div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-item reveal-left" id="step3">
+                    <div class="step-num">03</div>
+                    <div class="step-body">
+                        <i data-lucide="smartphone" class="step-icon-svg"></i>
+                        <h4 data-i18n="step-3-t">Мгновенный результат</h4>
+                        <p data-i18n="step-3-s">Пассажир видит транспорт на карте, администрация — прозрачную отчетность, а водитель — детализированный план смены.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Статистика ===== -->
+        <section class="stats" id="stats">
+            <div class="section-tag reveal" data-i18n="tag-stats">Результаты</div>
+            <h2 class="section-title reveal" data-i18n="stats-title">Цифры, которые <span class="grad-text">говорят сами</span></h2>
+
+            <div class="stats-row">
+                <div class="stat-block reveal-card">
+                    <div class="stat-val" data-target="30" data-suffix="%">0%</div>
+                    <div class="stat-info">
+                        <div class="stat-name" data-i18n="stat-1-n">Рост доходов города</div>
+                        <div class="stat-desc" data-i18n="stat-1-d">Устранение теневого оборота наличных</div>
+                    </div>
+                </div>
+                <div class="stat-block reveal-card">
+                    <div class="stat-val" data-target="100" data-suffix="%">0%</div>
+                    <div class="stat-info">
+                        <div class="stat-name" data-i18n="stat-2-n">Полный контроль</div>
+                        <div class="stat-desc" data-i18n="stat-2-d">Мониторинг каждой единицы транспорта</div>
+                    </div>
+                </div>
+                <div class="stat-block reveal-card">
+                    <div class="stat-val" data-target="100" data-suffix="%">0%</div>
+                    <div class="stat-info">
+                        <div class="stat-name" data-i18n="stat-3-n">Прозрачность данных</div>
+                        <div class="stat-desc" data-i18n="stat-3-d">Каждая транзакция в системе</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Преимущества для мэра ===== -->
+        <section class="benefits" id="benefits">
+            <div class="section-tag reveal" data-i18n="tag-gov">Для власти</div>
+            <h2 class="section-title reveal" data-i18n="gov-title">Почему <span class="grad-text">выбирают нас?</span></h2>
+
+            <div class="benefits-cards">
+                <div class="benefit-card reveal-card" id="benGrowth">
+                    <div class="benefit-num">01</div>
+                    <i data-lucide="trending-up" class="benefit-icon-svg"></i>
+                    <h4 data-i18n="ben-1-t">Рост бюджета</h4>
+                    <p data-i18n="ben-1-s">До +30% к доходам от транспорта. Без налоговых надбавок — только за счёт цифровизации.</p>
+                </div>
+                <div class="benefit-card reveal-card" id="benEco">
+                    <div class="benefit-num">02</div>
+                    <i data-lucide="star" class="benefit-icon-svg"></i>
+                    <h4 data-i18n="ben-2-t">Экологический имидж</h4>
+                    <p data-i18n="ben-2-s">Оптимизация маршрутов снижает выбросы CO₂ и разгружает дороги города.</p>
+                </div>
+                <div class="benefit-card reveal-card" id="benSmart">
+                    <div class="benefit-num">03</div>
+                    <i data-lucide="building-2" class="benefit-icon-svg"></i>
+                    <h4 data-i18n="ben-3-t">Статус «Умный Город»</h4>
+                    <p data-i18n="ben-3-s">Повышение рейтинга региона и лояльности населения через цифровые технологии.</p>
+                </div>
+                <div class="benefit-card reveal-card" id="benControl">
+                    <div class="benefit-num">04</div>
+                    <i data-lucide="shield-check" class="benefit-icon-svg"></i>
+                    <h4 data-i18n="ben-4-t">Полный контроль</h4>
+                    <p data-i18n="ben-4-s">Каждая копейка учтена. Каждый автобус на карте. Реальная власть над сетью.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CTA форма ===== -->
+        <section class="contact" id="contact">
+            <div class="contact-card reveal">
+                <div class="contact-tag" data-i18n="cta-tag">Начать сейчас</div>
+                <h2 data-i18n="cta-title">Готовы трансформировать <span class="grad-text">свой город</span>?</h2>
+                <p data-i18n="cta-sub">Оставьте контакт — мы предоставим доступ для тестирования системы и подготовим предложение для вашего города.</p>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="formName" data-i18n-placeholder="form-name-p" placeholder="Ваше имя и должность" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="formPhone" data-i18n-placeholder="form-phone-p" placeholder="Телефон" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                        <span id="submitText" data-i18n="cta-btn">Протестировать систему</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </form>
+                <div class="contact-success" id="formSuccess">
+                    <div class="success-icon"><i data-lucide="party-popper"></i></div>
+                    <h3 data-i18n="form-success-t">Заявка получена!</h3>
+                    <p data-i18n="form-success-s">Мы свяжемся с вами в течение 24 часов для организации доступа к системе.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <div class="footer-logo">
+            <i data-lucide="hexagon" class="logo-icon-svg"></i>
+            <span class="logo-text">SHAMAAL</span>
+        </div>
+        <p class="footer-sub" data-i18n="footer-sub">Транспортная экосистема</p>
+        <p class="footer-copy" data-i18n="footer-copy">© 2026 Shamaal Transport Technologies. Все права защищены.</p>
+    </footer>
+
+    <!-- ===== Scroll Controls ===== -->
+    <div class="scroll-controls">
+        <button class="scroll-btn scroll-up" id="scrollUp" aria-label="Прокрутить вверх">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"></path></svg>
+        </button>
+        <button class="scroll-btn scroll-down" id="scrollDown" aria-label="Прокрутить вниз">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
